@@ -34,7 +34,12 @@ app.get('/', (_, res) => res.send('ShareMeWeb Signaling Server v2 ✓'));
 
 const io = new Server(server, {
   cors: { origin: FRONTEND_URL, methods: ['GET', 'POST'] },
-  transports: ['websocket', 'polling'],
+  transports:   ['websocket', 'polling'],
+  pingInterval: 10000,   // ping every 10s (default 25s)
+  pingTimeout:  30000,   // wait 30s for pong before disconnect (default 20s)
+  connectTimeout: 45000, // 45s to connect
+  upgradeTimeout: 30000, // 30s to upgrade
+  maxHttpBufferSize: 1e6, // 1MB max message size
 });
 
 /* ═══════════════════════════════════════════════════════════════
